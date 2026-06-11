@@ -57,4 +57,10 @@ mod tests {
         let err = read_numbers_from(input).unwrap_err();
         assert!(err.to_string().contains("line 2"));
     }
+
+    #[test]
+    fn empty_input_is_empty() {
+        let values = read_numbers_from(Cursor::new("")).unwrap();
+        assert!(values.is_empty());
+    }
 }
